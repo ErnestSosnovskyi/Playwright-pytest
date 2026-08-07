@@ -69,6 +69,6 @@ jobs:
       uses: rtCamp/action-slack-notify@v2
       env:
         SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK_URL }}
-        SLACK_MESSAGE: 'Test Run Completed! Report: https://ErnestSosnovskyi.github.io/automation_exercise_fw/'
+        SLACK_MESSAGE: 'Test Run Completed! Report: https://ErnestSosnovskyi.github.io/Playwright-pytest/'
         SLACK_COLOR: ${{ needs.test.result == 'success' && 'good' || 'danger' }}
         SLACK_USERNAME: 'QA Auto-Bot'
