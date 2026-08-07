@@ -55,7 +55,7 @@ def app(page, base_url):
     return App()
 
 
-# --- TEST CASES ---
+# -- TEST CASES --
 
 def test_case_1_register_user(app, unique_user):
     app.home.click_menu_item("Signup / Login")
