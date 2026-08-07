@@ -31,7 +31,7 @@ jobs:
         playwright install --with-deps chromium firefox
 
     - name: Run Playwright tests
-      run: pytest --browser chromium --browser firefox --alluredir=allure-results
+      run: pytest -n auto --browser chromium --browser firefox --alluredir=allure-results
       continue-on-error: true
 
     - name: Generate Allure Report
