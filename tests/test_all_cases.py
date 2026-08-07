@@ -1,7 +1,8 @@
 import re
 import pytest
 import time
-from pages.app_pages import *
+from playwright.sync_api import expect
+from pages.app_pages import (HomePage, AuthPage, AccountPage, ContactUsPage, ProductsPage, ProductDetailPage, CartPage, CheckoutPage)
 
 @pytest.fixture
 def unique_user():
@@ -112,7 +113,7 @@ def test_case_6_contact_us_form(app):
     app.contact.fill_form("Name", "email@test.com", "Subject", "Message body")
     app.contact.upload_file_and_submit()
     app.contact.verify_success()
-    app.contact.page.locator("span", has_text="Home").click()
+    app.home.click_home_navigation()
     app.home.verify_visible()
 
 def test_case_7_verify_test_cases_page(app):
@@ -157,7 +158,7 @@ def test_case_13_verify_product_quantity_cart(app):
     app.prod.view_first_product()
     app.prod_detail.set_quantity_and_add("4")
     app.home.click_menu_item("Cart")
-    expect(app.cart.page.locator(".cart_quantity button")).to_have_text("4")
+    app.cart.verify_product_quantity("4")
 
 def test_case_14_place_order_register_while_checkout(app, unique_user):
     app.home.click_menu_item("Products")
@@ -165,7 +166,7 @@ def test_case_14_place_order_register_while_checkout(app, unique_user):
     app.home.click_menu_item("Cart")
     app.cart.verify_cart_page()
     app.cart.proceed_to_checkout()
-    app.cart.page.locator("u", has_text="Register / Login").click()
+    app.cart.click_register_login()
     
     app.auth.signup(unique_user["name"], unique_user["email"])
     app.auth.fill_account_details(unique_user["pwd"])

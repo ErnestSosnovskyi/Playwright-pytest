@@ -22,7 +22,9 @@ The framework follows the **Page Object Model (POM)** design pattern and include
 
 ## Features
 
-* Page Object Model architecture
+* **Strict Page Object Model (POM)** architecture with fully encapsulated locators
+* **Dynamic Waits & Network Interception** for robust, flaky-free execution
+* **Advanced Ad-Blocking** via CSS injection and dynamic route aborting
 * Cross-browser testing (Chromium & Firefox)
 * Parallel test execution with `pytest-xdist`
 * Automatic generation of unique test users
