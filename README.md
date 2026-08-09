@@ -1,5 +1,20 @@
 # Automation Exercise Test Framework
 
+## Table of Contents
+- [Overview](#overview)
+- [Tech Stack](#tech-stack)
+- [Features](#features)
+- [Project Structure](#project-structure)
+- [Test Coverage](#test-coverage)
+- [Running Tests](#running-tests)
+- [Failure Screenshots](#failure-screenshots)
+- [Continuous Integration](#continuous-integration)
+- [Reporting](#reporting)
+- [CI/CD](#cicd)
+- [Author](#author)
+
+---
+
 ## Overview
 
 This project is an end-to-end UI automation framework built with **Python**, **Playwright**, and **Pytest** for testing the **Automation Exercise** website.
